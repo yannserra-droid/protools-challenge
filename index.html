@@ -351,7 +351,7 @@ const CH=[
 {m:2,t:'Prends l\'outil Scrubber',c:['F9','C+Digit5'],x:'F9 ou ⌘/Ctrl + 5.'},
 {m:2,t:'Prends l\'outil Pencil',c:['F10','C+Digit6'],x:'F10 ou ⌘/Ctrl + 6.'},
 {m:2,t:'Active le Smart Tool',c:['C+Digit7'],x:'⌘/Ctrl + 7 (ou F6 + F7 dans Pro Tools).'},
-{m:3,t:'Sépare le clip au curseur',c:['C+KeyE'],x:'⌘/Ctrl + E : Separate Clip.'},
+{m:3,t:'Sépare le clip au curseur',c:['C+KeyE','KeyB'],x:'⌘/Ctrl + E, ou B en Commands Focus.'},
 {m:3,t:'Recolle les deux morceaux du clip (Heal)',c:['C+KeyH'],r:1,x:'⌘/Ctrl + H : Heal Separation.'},
 {m:3,t:'Duplique la sélection',c:['C+KeyD'],x:'⌘/Ctrl + D duplique une fois.'},
 {m:3,t:'Ouvre la fenêtre Repeat',c:['A+KeyR'],x:'⌥/Alt + R : répéter N fois.'},
@@ -360,7 +360,7 @@ const CH=[
 {m:3,t:'Groupe les clips sélectionnés',c:['C+A+KeyG'],x:'⌘ + ⌥ + G / Ctrl + Alt + G.'},
 {m:3,t:'Insère un silence de la longueur de la sélection',c:['C+S+KeyE'],x:'⌘/Ctrl + Maj + E : Insert Silence.'},
 {m:3,t:'Ouvre la fenêtre des fondus',c:['C+KeyF'],x:'⌘/Ctrl + F : Fades.'},
-{m:3,t:'Annule la dernière action',c:['C+KeyZ'],x:'⌘/Ctrl + Z.'},
+{m:3,t:'Annule la dernière action',c:['C+KeyZ','KeyZ'],x:'⌘/Ctrl + Z, ou Z en Commands Focus.'},
 {m:3,t:'Rétablis l\'action annulée',c:['C+S+KeyZ'],x:'⌘/Ctrl + Maj + Z.'},
 {m:3,t:'Enregistre ta session',c:['C+KeyS'],x:'⌘/Ctrl + S, toutes les 10 minutes.'},
 {m:4,t:'Active le Commands Keyboard Focus',c:['C+A+Digit1'],x:'⌘ + ⌥ + 1 / Ctrl + Alt + 1, ou le bouton a–z.'},
@@ -369,16 +369,16 @@ const CH=[
 {m:4,f:1,t:'Fondu d\'entrée jusqu\'au curseur',c:['KeyD'],x:'D : Fade from Start.'},
 {m:4,f:1,t:'Fondu croisé sans boîte de dialogue',c:['KeyF'],x:'F : Crossfade.'},
 {m:4,f:1,t:'Fondu de sortie du curseur à la fin du clip',c:['KeyG'],x:'G : Fade Out to End.'},
-{m:4,f:1,t:'Sépare le clip d\'une seule touche',c:['KeyB'],x:'B : Separate.'},
-{m:4,f:1,t:'Copie d\'une seule touche',c:['KeyC'],x:'C : Copy.'},
-{m:4,f:1,t:'Coupe d\'une seule touche',c:['KeyX'],x:'X : Cut.'},
-{m:4,f:1,t:'Colle d\'une seule touche',c:['KeyV'],x:'V : Paste.'},
+{m:4,f:1,t:'Sépare le clip',c:['KeyB','C+KeyE'],x:'B en Commands Focus, ou ⌘/Ctrl + E.'},
+{m:4,f:1,t:'Copie',c:['KeyC','C+KeyC'],x:'C en Commands Focus, ou ⌘/Ctrl + C.'},
+{m:4,f:1,t:'Coupe',c:['KeyX','C+KeyX'],x:'X en Commands Focus, ou ⌘/Ctrl + X.'},
+{m:4,f:1,t:'Colle',c:['KeyV','C+KeyV'],x:'V en Commands Focus, ou ⌘/Ctrl + V.'},
 {m:4,f:1,t:'Monte sur la piste précédente',c:['KeyP'],x:'P : piste précédente.'},
 {m:4,f:1,t:'Descends sur la piste suivante',c:['Semicolon'],x:'; : piste suivante.'},
 {m:4,f:1,t:'Saute à l\'édition précédente',c:['KeyL'],x:'L : édition précédente.'},
 {m:4,f:1,t:'Saute à l\'édition suivante',c:['Quote'],x:'\' : édition suivante.'},
-{m:4,f:1,t:'Zoome en avant d\'une seule touche',c:['KeyT'],x:'T : zoom avant, R : zoom arrière.'},
-{m:4,f:1,t:'Dézoome d\'une seule touche',c:['KeyR'],x:'R : zoom arrière.'},
+{m:4,f:1,t:'Zoome en avant',c:['KeyT','C+BracketRight'],x:'T en Commands Focus, ou ⌘/Ctrl + ].'},
+{m:4,f:1,t:'Dézoome',c:['KeyR','C+BracketLeft'],x:'R en Commands Focus, ou ⌘/Ctrl + [.'},
 {m:4,f:1,t:'Bascule de zoom sur la sélection',c:['KeyE'],x:'E : Zoom Toggle.'},
 {m:5,t:'Bascule entre les fenêtres Edit et Mix',c:['C+Equal'],x:'⌘/Ctrl + =.'},
 {m:5,t:'Ouvre la fenêtre Transport',c:['C+Numpad1'],x:'⌘/Ctrl + 1 du pavé numérique.'},
@@ -386,8 +386,8 @@ const CH=[
 {m:5,t:'Pose un marqueur ici',c:['NumpadEnter'],x:'Entrée du pavé numérique.'},
 {m:5,t:'Crée de nouvelles pistes',c:['C+S+KeyN'],r:1,x:'⌘/Ctrl + Maj + N.'},
 {m:5,t:'Lance le Bounce Mix',c:['C+A+KeyB'],x:'⌘ + ⌥ + B / Ctrl + Alt + B.'},
-{m:5,t:'Zoome horizontalement en avant',c:['C+BracketRight'],x:'⌘/Ctrl + ].'},
-{m:5,t:'Zoome horizontalement en arrière',c:['C+BracketLeft'],x:'⌘/Ctrl + [.'},
+{m:5,t:'Zoome horizontalement en avant',c:['C+BracketRight','KeyT'],x:'⌘/Ctrl + ], ou T en Commands Focus.'},
+{m:5,t:'Zoome horizontalement en arrière',c:['C+BracketLeft','KeyR'],x:'⌘/Ctrl + [, ou R en Commands Focus.'},
 {m:5,t:'Active Tab to Transients',c:['C+A+Tab'],w:['C+A+KeyT'],r:1,x:'⌘ + ⌥ + Tab sur Mac, Ctrl + Alt + T sous Windows.'},
 {m:5,t:'Lie la timeline et la sélection d\'édition',c:['S+Slash'],x:'Maj + /.'},
 {m:5,t:'Saute à la prochaine limite de clip',c:['Tab'],x:'Tab (au prochain transitoire si Tab to Transients est actif).'}
@@ -457,7 +457,7 @@ drum:{n:'Recaler une batterie',d:'Guide de découverte',c:'#ff453a',q:[
 {h:'1 · Préparer',t:'Change la valeur de grille',c:['X+A+NumpadAdd','X+A+NumpadSubtract'],l:'Choisir la résolution : double-croche, croche…',x:'Control + ⌥ + +/- du pavé (Windows + Alt sur PC).'},
 {h:'2 · À la main',t:'Active Tab to Transients',c:['C+A+Tab'],w:['C+A+KeyT'],r:1,l:'Tab ira de coup en coup au lieu de clip en clip.',x:'⌘ + ⌥ + Tab / Ctrl + Alt + T.'},
 {h:'2 · À la main',t:'Saute au coup suivant',c:['Tab'],l:'Le curseur se pose sur l\'attaque suivante.',x:'Tab.'},
-{h:'2 · À la main',t:'Coupe à l\'attaque',c:['C+KeyE'],l:'On sépare juste avant le coup à recaler.',x:'⌘/Ctrl + E (ou B en Commands Focus).'},
+{h:'2 · À la main',t:'Coupe à l\'attaque',c:['C+KeyE','KeyB'],l:'On sépare juste avant le coup à recaler.',x:'⌘/Ctrl + E (ou B en Commands Focus).'},
 {h:'3 · Automatique',t:'Ouvre Beat Detective',c:['C+Numpad8'],l:'Beat Detective détecte les coups (Clip Separation) puis les cale sur la grille (Clip Conform).',x:'⌘/Ctrl + 8 du pavé numérique.'},
 {h:'3 · Alternative',t:'Ouvre les propriétés Elastic Audio',c:['A+Numpad5'],l:'Elastic Audio déforme le temps sans couper : utile sur une batterie mixée.',x:'⌥/Alt + 5 du pavé numérique.'},
 {h:'3 · Alternative',t:'Identifie un temps pour la carte de tempo',c:['C+KeyI'],l:'Ou l\'inverse : la session suit le batteur au lieu de le corriger.',x:'⌘/Ctrl + I.'},
@@ -637,7 +637,7 @@ function answer(p,force){
   }else{
     G.streak=0;if(G.mode==='career'||G.mode==='reverse')G.lives--;if(G.mode==='arcade')G.clock=Math.max(0,G.clock-4);
     G.miss.push(ch);sKo();shake();
-    $('fb').className='fb ko';$('fb').innerHTML=`<b>${p?'Raté.':'Temps écoulé.'}</b> ${G.mode==='reverse'?`C'était : ${ch.t}. ${chips(lab(combos[0]))}`:`Il fallait ${chips(lab(combos[0]))}`}<br>${ch.x}`;
+    $('fb').className='fb ko';$('fb').innerHTML=`<b>${p?'Raté.':'Temps écoulé.'}</b> ${G.mode==='reverse'?`C'était : ${ch.t}. ${chips(lab(combos[0]))}`:`Il fallait ${combos.slice(0,2).map(c=>chips(lab(c))).join(' <span style="color:var(--mute)">ou</span> ')}`}<br>${ch.x}`;
   }
   const s=combos[0].includes('>')?[]:combos[0].split('+'),code=combos[0].includes('>')?G.cur.q[1]:s.pop();if(G.cur.q)G.cur.q.forEach(c=>keyEl(c)?.classList.add('sol'));
   [code,...s.map(m=>m==='S'?'ShiftLeft':m==='A'?'AltLeft':(P.mac?'MetaLeft':'ControlLeft'))].forEach(c=>keyEl(c)?.classList.add('sol'));
