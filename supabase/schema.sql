@@ -74,3 +74,11 @@ create or replace view public.classement with (security_invoker = true) as
   select distinct on (user_id, mode) user_id, pseudo, mode, score, created_at
   from public.scores where bot < 60 order by user_id, mode, score desc, created_at asc;
 grant select on public.classement to anon, authenticated;
+
+-- 8. Administration (admin.html) : liste des administrateurs, droits de lecture et fonction des inscrits
+--    Les fonctions SECURITY DEFINER vérifient elles-mêmes is_admin() : un joueur ordinaire obtient une erreur.
+create table if not exists public.admins (user_id uuid primary key references auth.users on delete cascade, added_at timestamptz not null default now());
+alter table public.admins enable row level security;
+-- (politiques, is_admin() et admin_inscrits() : voir la migration « administration »)
+-- Ajouter un administrateur :
+--   insert into public.admins (user_id) select id from auth.users where email = 'adresse@exemple.fr';

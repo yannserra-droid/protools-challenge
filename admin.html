@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration · Pro Tools Challenge</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--card2:light-dark(#f5f5f7,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#98989d);--line:light-dark(#e5e5ea,#38383a);--blue:light-dark(#0071e3,#0a84ff);--ok:light-dark(#248a3d,#30d158);--okbg:light-dark(#e9f7ed,#0f2a17);--rec:light-dark(#d70015,#ff453a);--recbg:light-dark(#fdeeee,#341311);--wa:light-dark(#c86a00,#ff9f0a);--wabg:light-dark(#fff4e0,#3a2a0a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em}.brand em{font-style:normal;color:var(--rec)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--mute)}
+.sp{flex:1}
+.btn{min-height:38px;padding:0 16px;border-radius:99px;border:0;background:var(--card2);font-weight:600;cursor:pointer}
+.btn.main{background:var(--blue);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:var(--card2);gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+main{padding:24px 0 60px}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 1px 8px #0000000a}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.02em}h2{font-size:18px;margin:0 0 12px}
+.mute{color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+.kpi{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 1px 8px #0000000a}
+.kpi small{color:var(--mute);font-size:13px;font-weight:600}.kpi b{display:block;font-size:30px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi span{font-size:13px;color:var(--mute)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.tools input,.tools select{height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;min-width:220px}
+.tbl{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700;padding:10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th.num{text-align:right}
+tr:hover td{background:color-mix(in srgb,var(--blue) 4%,transparent)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-bug{background:var(--recbg);color:var(--rec)}.p-raccourci{background:var(--wabg);color:var(--wa)}.p-idee{background:var(--okbg);color:var(--ok)}.p-autre{background:var(--card2);color:var(--mute)}
+.p-bot{background:var(--recbg);color:var(--rec)}.p-ok{background:var(--okbg);color:var(--ok)}.p-wa{background:var(--wabg);color:var(--wa)}
+.msg{white-space:pre-wrap;max-width:520px}
+details summary{cursor:pointer;color:var(--blue);font-size:13px}details pre{font-size:12px;background:var(--card2);padding:10px;border-radius:10px;white-space:pre-wrap;max-width:520px;margin:6px 0 0}
+select.st{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 6px}
+.login{max-width:400px;margin:8vh auto}.login form{display:grid;gap:8px;margin-top:16px}
+.login input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.err{color:var(--rec);min-height:22px;font-size:14px}
+.hide{display:none!important}
+.chart{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:10px}
+.chart div{flex:1;background:var(--blue);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.chart div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.empty{color:var(--mute);text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="brand">Pro Tools <em>Challenge</em></span><span class="tag">Administration</span>
+<span class="sp"></span>
+<div class="seg hide" id="tabs"><button data-t="dash" aria-pressed="true">Tableau de bord</button><button data-t="users" aria-pressed="false">Inscrits</button><button data-t="fb" aria-pressed="false">Avis</button><button data-t="scores" aria-pressed="false">Scores</button></div>
+<button class="btn hide" id="refresh">Actualiser</button>
+<button class="btn hide" id="logout">Se déconnecter</button>
+<a class="btn" href="./" style="display:inline-flex;align-items:center;text-decoration:none">Retour au jeu</a>
+</div></header>
+
+<main class="wrap">
+<section id="vLogin" class="card login">
+<h1>Accès administrateur</h1>
+<p class="mute">Connecte-toi avec ton compte joueur administrateur.</p>
+<form id="lf"><input id="lMail" type="email" placeholder="E-mail" autocomplete="email" required><input id="lPass" type="password" placeholder="Mot de passe" autocomplete="current-password" required><p class="err" id="lErr"></p><button class="btn main" id="lGo">Se connecter</button></form>
+</section>
+
+<section id="vDash" class="hide">
+<h1>Tableau de bord</h1><p class="mute" id="dUpd"></p>
+<div class="kpis" id="kpis"></div>
+<div class="grid2">
+<div class="card"><h2>Inscriptions par jour (14 derniers jours)</h2><div class="chart" id="cUsers"></div><div style="height:20px"></div></div>
+<div class="card"><h2>Parties par jour (14 derniers jours)</h2><div class="chart" id="cGames"></div><div style="height:20px"></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h2>Derniers avis</h2><div id="dFb"></div></div>
+<div class="card"><h2>Meilleurs joueurs</h2><div id="dTop"></div></div>
+</div>
+</section>
+
+<section id="vUsers" class="hide">
+<h1>Inscrits</h1>
+<div class="tools"><input id="uQ" placeholder="Rechercher un pseudo ou un e-mail"><span class="mute" id="uCount"></span><span class="sp"></span><button class="btn" id="uCsv">Exporter en CSV</button></div>
+<div class="card tbl"><table id="uT"></table></div>
+</section>
+
+<section id="vFb" class="hide">
+<h1>Avis des joueurs</h1>
+<div class="tools"><select id="fKind"><option value="">Tous les types</option><option value="bug">Bug</option><option value="raccourci">Raccourci faux</option><option value="idee">Idée</option><option value="autre">Autre</option></select>
+<select id="fSt"><option value="">Tous les statuts</option><option>nouveau</option><option>en cours</option><option>traité</option><option>rejeté</option></select>
+<input id="fQ" placeholder="Rechercher dans les messages"><span class="mute" id="fCount"></span><span class="sp"></span><button class="btn" id="fCsv">Exporter en CSV</button></div>
+<div class="card tbl"><table id="fT"></table></div>
+</section>
+
+<section id="vScores" class="hide">
+<h1>Scores</h1>
+<div class="tools"><input id="sQ" placeholder="Rechercher un pseudo ou un mode"><select id="sBot"><option value="">Toutes les parties</option><option value="ok">Parties classées</option><option value="bot">Parties suspectes (anti-IA)</option></select><span class="mute" id="sCount"></span><span class="sp"></span><button class="btn" id="sCsv">Exporter en CSV</button></div>
+<div class="card tbl"><table id="sT"></table></div>
+</section>
+</main>
+
+<script>
+{
+const SB={url:'https://ajlzgwbjeoxkubmliryv.supabase.co',key:'sb_publishable_4kEkfTUatKuE6J210WJoLQ_zVBnwtok'};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtD=d=>d?new Date(d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
+const fmtN=n=>Number(n||0).toLocaleString('fr-FR');
+const RANKS=[[0,'Stagiaire studio'],[1500,'Assistant son'],[4000,'Opérateur Pro Tools'],[8000,'Monteur son'],[14000,'Ingénieur du son'],[22000,'Mixeur'],[32000,'Légende du studio']];
+const rank=xp=>{let r=RANKS[0][1];for(const k of RANKS)if(xp>=k[0])r=k[1];return r};
+const KIND={bug:'Bug',raccourci:'Raccourci faux',idee:'Idée',autre:'Autre'};
+let AU=null;try{AU=JSON.parse(sessionStorage.getItem('mcptc-admin')||'null')}catch(e){}
+const saveAU=()=>{AU?sessionStorage.setItem('mcptc-admin',JSON.stringify(AU)):sessionStorage.removeItem('mcptc-admin')};
+async function sb(path,{method='GET',body,auth=true,headers={}}={}){
+  const h={apikey:SB.key,'Content-Type':'application/json',...headers};if(auth&&AU)h.Authorization='Bearer '+AU.access_token;
+  const r=await fetch(SB.url+path,{method,headers:h,body:body?JSON.stringify(body):undefined});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status));e.status=r.status;throw e}return j}
+const setS=j=>{AU={access_token:j.access_token,refresh_token:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,user:j.user};saveAU()};
+async function fresh(){if(!AU)return false;if(Date.now()<AU.exp-60000)return true;try{setS(await sb('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,body:{refresh_token:AU.refresh_token}}));return true}catch(e){AU=null;saveAU();return false}}
+
+let D={users:[],fb:[],scores:[]},TAB='dash';
+const SORT={users:['inscrit_le',-1],fb:['created_at',-1],scores:['created_at',-1]};
+
+async function load(){
+  if(!await fresh())return showLogin();
+  $('refresh').disabled=true;
+  try{
+    const [users,fb,scores]=await Promise.all([
+      sb('/rest/v1/rpc/admin_inscrits',{method:'POST',body:{}}),
+      sb('/rest/v1/feedback?select=*&order=created_at.desc&limit=1000'),
+      sb('/rest/v1/scores?select=id,user_id,pseudo,mode,detail,score,bot,flags,created_at&order=created_at.desc&limit=2000')]);
+    D={users:users||[],fb:fb||[],scores:scores||[]};
+    $('dUpd').textContent='Mis à jour le '+fmtD(new Date());
+    renderAll();
+  }catch(e){if(e.status===401){AU=null;saveAU();return showLogin()}
+    if(/administrateur/i.test(e.message)){alertBox('Ce compte n\'a pas les droits administrateur.');AU=null;saveAU();return showLogin()}
+    alertBox('Chargement impossible : '+e.message)}
+  $('refresh').disabled=false;
+}
+function alertBox(t){$('lErr').textContent=t}
+function showLogin(){['vDash','vUsers','vFb','vScores'].forEach(v=>$(v).classList.add('hide'));['tabs','refresh','logout'].forEach(v=>$(v).classList.add('hide'));$('vLogin').classList.remove('hide')}
+function showApp(){$('vLogin').classList.add('hide');['tabs','refresh','logout'].forEach(v=>$(v).classList.remove('hide'));tab(TAB)}
+function tab(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  ({dash:'vDash',users:'vUsers',fb:'vFb',scores:'vScores'});['dash','users','fb','scores'].forEach(x=>$({dash:'vDash',users:'vUsers',fb:'vFb',scores:'vScores'}[x]).classList.toggle('hide',x!==t))}
+
+function days14(){const out=[];const d=new Date();d.setHours(0,0,0,0);for(let i=13;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);out.push(x)}return out}
+function chart(el,rows,key){const ds=days14(),c=ds.map(d=>rows.filter(r=>{const t=new Date(r[key]);return t>=d&&t<new Date(d.getTime()+864e5)}).length),mx=Math.max(1,...c);
+  $(el).innerHTML=ds.map((d,i)=>`<div style="height:${c[i]/mx*100}%" title="${d.toLocaleDateString('fr-FR')} : ${c[i]}"><span>${i%2?'':d.getDate()+'/'+(d.getMonth()+1)}</span></div>`).join('')}
+function renderDash(){
+  const now=Date.now(),wk=now-7*864e5,dy=now-864e5;
+  const act=D.users.filter(u=>u.derniere_connexion&&new Date(u.derniere_connexion)>wk).length;
+  const k=[['Inscrits',fmtN(D.users.length),D.users.filter(u=>new Date(u.inscrit_le)>dy).length+' ces dernières 24 h'],
+    ['Actifs (7 jours)',fmtN(act),'connectés cette semaine'],
+    ['Parties en ligne',fmtN(D.scores.length),D.scores.filter(s=>new Date(s.created_at)>dy).length+' ces dernières 24 h'],
+    ['Parties suspectes',fmtN(D.scores.filter(s=>s.bot>=60).length),'écartées du classement'],
+    ['Avis à traiter',fmtN(D.fb.filter(f=>f.status==='nouveau').length),D.fb.length+' avis au total']];
+  $('kpis').innerHTML=k.map(x=>`<div class="kpi"><small>${x[0]}</small><b>${x[1]}</b><span>${esc(x[2])}</span></div>`).join('');
+  chart('cUsers',D.users,'inscrit_le');chart('cGames',D.scores,'created_at');
+  $('dFb').innerHTML=D.fb.slice(0,5).map(f=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="pill p-${f.kind}">${KIND[f.kind]}</span> <span class="mute" style="font-size:13px">${fmtD(f.created_at)} · ${esc(f.status)}</span><div class="msg">${esc(f.message.slice(0,180))}${f.message.length>180?'…':''}</div></div>`).join('')||'<p class="empty">Aucun avis pour l\'instant.</p>';
+  const top=[...D.users].sort((a,b)=>b.xp-a.xp).slice(0,8);
+  $('dTop').innerHTML=top.length?`<table><tr><th>Joueur</th><th>Rang</th><th class="num">XP</th><th class="num">Parties</th></tr>${top.map(u=>`<tr><td>${esc(u.pseudo||'—')}</td><td>${rank(u.xp)}</td><td class="num">${fmtN(u.xp)}</td><td class="num">${fmtN(u.parties)}</td></tr>`).join('')}</table>`:'<p class="empty">Aucun inscrit.</p>';
+}
+function sortRows(name,rows){const [k,d]=SORT[name];return [...rows].sort((a,b)=>{const x=a[k],y=b[k];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*d})}
+function head(name,cols){return '<tr>'+cols.map(c=>`<th data-s="${name}:${c[0]}" class="${c[2]||''}">${c[1]}${SORT[name][0]===c[0]?(SORT[name][1]>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>'}
+function renderUsers(){const q=$('uQ').value.trim().toLowerCase();
+  const rows=sortRows('users',D.users.filter(u=>!q||(u.pseudo||'').toLowerCase().includes(q)||(u.email||'').toLowerCase().includes(q)));
+  $('uCount').textContent=rows.length+' inscrit(s)';
+  $('uT').innerHTML=head('users',[['pseudo','Pseudo'],['email','E-mail'],['inscrit_le','Inscrit le'],['derniere_connexion','Dernière connexion'],['xp','XP / rang','num'],['parties','Parties','num'],['meilleur','Meilleur','num'],['suspectes','Suspectes','num']])+
+   (rows.map(u=>`<tr><td><b>${esc(u.pseudo||'—')}</b></td><td>${esc(u.email)}</td><td>${fmtD(u.inscrit_le)}</td><td>${fmtD(u.derniere_connexion)}</td><td class="num">${fmtN(u.xp)}<br><span class="mute" style="font-size:12px">${rank(u.xp)}</span></td><td class="num">${fmtN(u.parties)}</td><td class="num">${u.meilleur!=null?fmtN(u.meilleur):'—'}</td><td class="num">${u.suspectes?`<span class="pill p-bot">${u.suspectes}</span>`:'0'}</td></tr>`).join('')||'<tr><td class="empty" colspan="8">Aucun résultat.</td></tr>')}
+function renderFb(){const q=$('fQ').value.trim().toLowerCase(),k=$('fKind').value,st=$('fSt').value;
+  const rows=sortRows('fb',D.fb.filter(f=>(!k||f.kind===k)&&(!st||f.status===st)&&(!q||f.message.toLowerCase().includes(q)||(f.email||'').toLowerCase().includes(q))));
+  $('fCount').textContent=rows.length+' avis';
+  $('fT').innerHTML=head('fb',[['created_at','Date'],['kind','Type'],['message','Message'],['email','E-mail'],['status','Statut']])+
+   (rows.map(f=>`<tr><td style="white-space:nowrap">${fmtD(f.created_at)}</td><td><span class="pill p-${f.kind}">${KIND[f.kind]}</span></td><td><div class="msg">${esc(f.message)}</div><details><summary>Contexte technique</summary><pre>${esc(JSON.stringify(f.context,null,2))}</pre></details></td><td>${f.email?`<a href="mailto:${esc(f.email)}?subject=${encodeURIComponent('Ton avis sur le Pro Tools Challenge')}">${esc(f.email)}</a>`:'—'}</td><td><select class="st" data-id="${f.id}">${['nouveau','en cours','traité','rejeté'].map(s=>`<option ${s===f.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td class="empty" colspan="5">Aucun avis.</td></tr>')}
+function renderScores(){const q=$('sQ').value.trim().toLowerCase(),b=$('sBot').value;
+  const rows=sortRows('scores',D.scores.filter(s=>(!b||(b==='bot'?s.bot>=60:s.bot<60))&&(!q||(s.pseudo||'').toLowerCase().includes(q)||(s.mode||'').toLowerCase().includes(q))));
+  $('sCount').textContent=rows.length+' partie(s)';
+  $('sT').innerHTML=head('scores',[['created_at','Date'],['pseudo','Joueur'],['mode','Mode'],['score','Score','num'],['bot','Anti-IA','num']])+
+   (rows.slice(0,500).map(s=>`<tr><td style="white-space:nowrap">${fmtD(s.created_at)}</td><td>${esc(s.pseudo)}</td><td>${esc(s.mode)}${s.detail?` <span class="mute" style="font-size:12px">(${esc(s.detail)})</span>`:''}</td><td class="num"><b>${fmtN(s.score)}</b></td><td class="num">${s.bot>=60?`<span class="pill p-bot" title="${esc(s.flags)}">${s.bot} · suspecte</span>`:s.bot>=30?`<span class="pill p-wa" title="${esc(s.flags)}">${s.bot} · à surveiller</span>`:`<span class="pill p-ok">${s.bot}</span>`}${s.flags?`<div class="mute" style="font-size:12px;max-width:260px;margin-left:auto">${esc(s.flags)}</div>`:''}</td></tr>`).join('')||'<tr><td class="empty" colspan="5">Aucune partie.</td></tr>')}
+function renderAll(){renderDash();renderUsers();renderFb();renderScores();showApp()}
+
+function csv(name,rows,cols){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const txt='﻿'+cols.map(c=>q(c[1])).join(';')+'\n'+rows.map(r=>cols.map(c=>q(typeof c[0]==='function'?c[0](r):r[c[0]])).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=name+'-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+$('lf').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';$('lGo').disabled=true;
+  try{setS(await sb('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:$('lMail').value.trim(),password:$('lPass').value}}));
+    $('lPass').value='';const ok=await sb('/rest/v1/rpc/is_admin',{method:'POST',body:{}});
+    if(!ok){$('lErr').textContent='Ce compte n\'a pas les droits administrateur.';AU=null;saveAU()}else await load()}
+  catch(err){$('lErr').textContent=/invalid/i.test(err.message)?'E-mail ou mot de passe incorrect.':'Connexion impossible : '+err.message}
+  $('lGo').disabled=false};
+$('logout').onclick=async()=>{try{await sb('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;saveAU();showLogin()};
+$('refresh').onclick=load;
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+['uQ'].forEach(i=>$(i).oninput=renderUsers);['fQ','fKind','fSt'].forEach(i=>$(i).oninput=renderFb);['sQ','sBot'].forEach(i=>$(i).oninput=renderScores);
+document.addEventListener('click',e=>{const th=e.target.closest('th[data-s]');if(!th)return;const [n,k]=th.dataset.s.split(':');SORT[n]=[k,SORT[n][0]===k?-SORT[n][1]:-1];({users:renderUsers,fb:renderFb,scores:renderScores})[n]()});
+document.addEventListener('change',async e=>{const s=e.target.closest('select.st');if(!s)return;s.disabled=true;
+  try{await fresh();await sb('/rest/v1/feedback?id=eq.'+s.dataset.id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:{status:s.value}});const f=D.fb.find(x=>String(x.id)===s.dataset.id);if(f)f.status=s.value;renderDash()}
+  catch(err){alert('Mise à jour impossible : '+err.message)}s.disabled=false});
+$('uCsv').onclick=()=>csv('inscrits',D.users,[['pseudo','Pseudo'],['email','E-mail'],[r=>fmtD(r.inscrit_le),'Inscrit le'],[r=>fmtD(r.derniere_connexion),'Dernière connexion'],['xp','XP'],[r=>rank(r.xp),'Rang'],['parties','Parties'],['meilleur','Meilleur score'],['suspectes','Parties suspectes']]);
+$('fCsv').onclick=()=>csv('avis',D.fb,[[r=>fmtD(r.created_at),'Date'],[r=>KIND[r.kind],'Type'],['message','Message'],['email','E-mail'],['status','Statut'],[r=>JSON.stringify(r.context),'Contexte']]);
+$('sCsv').onclick=()=>csv('scores',D.scores,[[r=>fmtD(r.created_at),'Date'],['pseudo','Joueur'],['mode','Mode'],['detail','Détail'],['score','Score'],['bot','Note anti-IA'],['flags','Indices']]);
+AU?load():showLogin();
+}
+</script>
+</body>
+</html>
