@@ -221,7 +221,7 @@ h1.fun{font-weight:800;font-size:clamp(28px,3.6vw,38px);letter-spacing:-.02em}
       </div>
       <div class="tester">
         <h2>Test en direct</h2>
-        <p class="hint2">Appuie une fois sur chaque touche F1 à F12, puis sur le raccourci d'enregistrement. Une touche qui reste grise n'arrive pas au jeu.</p>
+        <p class="hint2">Appuie une fois sur chaque touche F1 à F12, puis sur le raccourci d'enregistrement et sur Alt + Maj + 3. Une touche qui reste grise n'arrive pas au jeu.</p>
         <div class="fkeys" id="fkeys"></div>
         <div id="suChecks"></div>
         <p class="sumsg" id="suMsg"></p>
@@ -551,10 +551,13 @@ const ML={C:()=>P.mac?'⌘':'Ctrl',A:()=>P.mac?'⌥':'Alt',S:()=>'⇧ Maj',X:()=
 const comboOf=ch=>ch.q?[ch.q.join('>')]:(!P.mac&&ch.w)?ch.w:ch.c;
 const lab=s=>s.includes('>')?s.split('>').map(KN):s.split('+').map(t=>ML[t]?ML[t]():KN(t));
 const chips=a=>a.map(x=>`<span class="kc">${x}</span>`).join('<span style="color:var(--mute)">+</span>');
+let LM=null;try{navigator.keyboard?.getLayoutMap?.().then(m=>{LM=m}).catch(()=>{})}catch(e){}
 function matches(p,s){
   const t=s.split('+'),code=t.pop(),need=new Set(t);
   for(const m of ['C','A','S','X'])if(p.m.has(m)!==need.has(m))return false;
+  if(code.startsWith('Key')&&LM&&LM.get(p.code)){return LM.get(p.code).toLowerCase()===code.slice(3).toLowerCase()}
   if(p.code===code)return true;
+  if(code.startsWith('Digit')&&need.size&&p.code==='Numpad'+code.slice(5))return true;
   if(code.startsWith('Numpad'))return false;
   if(code.startsWith('Key')&&p.key&&p.key.toLowerCase()===code.slice(3).toLowerCase())return true;
   return SYM[code]&&p.key===SYM[code];
@@ -615,7 +618,7 @@ function next(){
   $('pMod').textContent=ch.h||MODS[ch.m];$('pMod').style.setProperty('--mc',ch.hc||COL[ch.m]);G.si=0;
   $('pProg').textContent=G.mode==='arcade'?`Défi ${G.i+1}`:`Défi ${G.i+1} / ${G.q.length}`;
   $('prompt').textContent=ch.t;
-  $('ctx').innerHTML=(ch.l?`<b style="color:var(--ink)">Le principe :</b> ${ch.l} `:'')+(ch.f?'Le Commands Keyboard Focus est activé. ':'')+(ch.r?'<span class="warn">Ton système peut intercepter ce raccourci : compose-le sur le clavier affiché si besoin.</span>':'');
+  $('ctx').innerHTML=(ch.l?`<b style="color:var(--ink)">Le principe :</b> ${ch.l} `:'')+(ch.f?'Le Commands Keyboard Focus est activé. ':'')+(!P.mac&&comboOf(ch).some(x=>x.startsWith('A+S+'))?'<span class="warn">Sous Windows, Alt + Maj peut changer la langue du clavier : si rien ne se passe, désactive ce raccourci Windows (voir « Ton clavier »). </span>':'')+(ch.r?'<span class="warn">Ton système peut intercepter ce raccourci : compose-le sur le clavier affiché si besoin.</span>':'');
   document.querySelectorAll('.k.lit').forEach(k=>k.classList.remove('lit'));
   const rev=G.mode==='reverse';document.body.classList.toggle('rev',rev);if(rev&&G.i===0)window.scrollTo({top:0});$('choices').classList.toggle('hide',!rev);$('typed').classList.toggle('hide',rev);$('hintBtn').classList.toggle('hide',rev);
   if(rev){$('prompt').textContent='Quelle fonction lance ce raccourci ?';$('ctx').textContent='Lis le raccourci allumé sur le clavier, puis clique la bonne réponse ou tape 1, 2, 3 ou 4.';
@@ -670,7 +673,7 @@ function answer(p,force){
 }
 const KB={on:false,ok:false,skip:false,keys:new Set(),sp:false,done:false,from:false};
 const FNEED=['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10'];
-function setup(from){KB.on=true;KB.from=from;KB.keys=new Set();KB.sp=false;KB.done=false;cancelAnimationFrame(raf);view('vSetup');
+function setup(from){KB.on=true;KB.from=from;KB.keys=new Set();KB.sp=false;KB.as=false;KB.done=false;cancelAnimationFrame(raf);view('vSetup');
   $('suSteps').innerHTML=P.mac?`
   <li><span><b>Active les touches de fonction standard</b><p>Menu Pomme <span class="crumb">Réglages Système</span> › <span class="crumb">Clavier</span> › bouton <span class="crumb">Raccourcis clavier…</span> › <span class="crumb">Touches de fonction</span>. Active « Utiliser les touches F1, F2, etc. comme des touches de fonction standard ».</p></span></li>
   <li><span><b>Libère F11 et Mission Control</b><p>Dans la même fenêtre, section <span class="crumb">Mission Control</span> : décoche « Mission Control », « Fenêtres d'application » et « Afficher le bureau » (F11).</p></span></li>
@@ -678,12 +681,14 @@ function setup(from){KB.on=true;KB.from=from;KB.keys=new Set();KB.sp=false;KB.do
   <li><span><b>Clavier d'une autre marque ?</b><p>Si l'option des touches de fonction n'apparaît pas, active le verrouillage Fn du clavier ou passe par l'utilitaire de son fabricant.</p></span></li>`:`
   <li><span><b>Verrouille la touche Fn</b><p>Sur la plupart des portables, appuie sur <span class="crumb">Fn + Échap</span> : le voyant Fn s'allume et F1 à F12 ne règlent plus le son ni la luminosité.</p></span></li>
   <li><span><b>Pas de touche Fn Lock ?</b><p>Cherche « Fn Lock », « Action Keys Mode » ou « Touches de fonction » dans l'utilitaire du fabricant ou dans le BIOS, et choisis les touches F1 à F12 standard.</p></span></li>
+  <li><span><b>Désactive Alt + Maj (changement de langue)</b><p>Windows utilise Alt + Maj pour changer la langue du clavier, ce qui bloque Alt + Maj + 3 (Consolidate). Dans <span class="crumb">Paramètres</span> › <span class="crumb">Heure et langue</span> › <span class="crumb">Saisie</span> › <span class="crumb">Paramètres avancés du clavier</span> › <span class="crumb">Touches d'accès rapide de la langue</span>, choisis « Non affecté ».</p></span></li>
   <li><span><b>Vérifie Ctrl + Espace</b><p>Ce raccourci lance l'enregistrement. S'il change la langue de saisie, retire ce raccourci dans <span class="crumb">Paramètres</span> › <span class="crumb">Heure et langue</span> › <span class="crumb">Saisie</span>.</p></span></li>`;
   suRender()}
 function suKey(e){
   const k=keyEl(e.code);if(k){k.classList.add('dn');setTimeout(()=>k.classList.remove('dn'),180)}
   if(/^F([1-9]|1[0-2])$/.test(e.code)){e.preventDefault();KB.keys.add(e.code)}
   if(e.code==='Space'&&(P.mac?e.metaKey:e.ctrlKey)){e.preventDefault();KB.sp=true}
+  if((e.code==='Digit3'||e.code==='Numpad3')&&e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();KB.as=true}
   suRender()}
 function suRender(){
   const fnOk=FNEED.every(f=>KB.keys.has(f)),miss=FNEED.filter(f=>!KB.keys.has(f));
@@ -692,6 +697,7 @@ function suRender(){
   const rec=P.mac?'⌘ + Espace':'Ctrl + Espace';
   $('suChecks').innerHTML=`<div class="chk"><span>Touches F1 à F10<small>Modes et outils d'édition</small></span>${st(fnOk,true)}</div>
   <div class="chk"><span>Raccourci ${rec}<small>Enregistrement${P.mac?' (Spotlight désactivé)':''}</small></span>${st(KB.sp,true)}</div>
+  <div class="chk"><span>Raccourci ${P.mac?'⌥':'Alt'} + Maj + 3<small>Consolidate${P.mac?'':' (Alt + Maj ne doit plus changer la langue)'}</small></span>${st(KB.as,false)}</div>
   <div class="chk"><span>Touches F11 et F12<small>${P.mac?'« Afficher le bureau » désactivé':'Utilisées par le navigateur sous Windows : facultatif'}</small></span>${st(KB.keys.has('F11')&&KB.keys.has('F12'),false)}</div>`;
   const ok=fnOk&&KB.sp;$('suGo').disabled=!ok;
   const m=$('suMsg');
@@ -748,7 +754,7 @@ window.addEventListener('keydown',e=>{
   const m=new Set();if(e.shiftKey)m.add('S');if(e.altKey)m.add('A');if(P.mac?e.metaKey:e.ctrlKey)m.add('C');if(P.mac?e.ctrlKey:e.metaKey)m.add('X');
   answer({m,code:e.code,key:e.key});
 },{capture:true});
-const up=e=>{const el=keyEl(e.code);el&&el.classList.remove('dn');if(e.key==='Meta'||!e.code)document.querySelectorAll('.k.dn').forEach(k=>k.classList.remove('dn'))};
+const up=e=>{if(G&&G.state!=='end'&&(e.key==='Alt'||e.key==='Meta'))e.preventDefault();const el=keyEl(e.code);el&&el.classList.remove('dn');if(e.key==='Meta'||!e.code)document.querySelectorAll('.k.dn').forEach(k=>k.classList.remove('dn'))};
 window.addEventListener('keyup',up);window.addEventListener('blur',()=>document.querySelectorAll('.k.dn').forEach(k=>k.classList.remove('dn')));
 $('kb').addEventListener('click',e=>{
   const b=e.target.closest('.k');if(!b)return;const c=b.dataset.c;
