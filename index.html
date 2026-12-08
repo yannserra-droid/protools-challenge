@@ -413,7 +413,7 @@ function trAttr(e){for(const a of ['placeholder','aria-label']){if(!e.hasAttribu
 function trAll(root){if(!root)return;if(root.nodeType===3){if(!root.parentElement?.closest('script,style'))trNode(root);return}if(root.nodeType!==1)return;if(root.closest&&root.closest('script,style'))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style'))continue;trNode(n)}if(root.matches&&root.matches('[placeholder],[aria-label]'))trAttr(root);root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr)}
 const TRO=new MutationObserver(recs=>{for(const r of recs){if(r.type==='characterData')trNode(r.target);else r.addedNodes.forEach(trAll)}});
 function detectLang(){const ls=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'fr']).map(x=>String(x).toLowerCase());for(const l of ls){if(l.startsWith('fr'))return 'fr';if(l.startsWith('es'))return 'es';if(l.startsWith('en'))return 'en'}return 'en'}
-function setLang(l,user){LANG=l;if(user){P.lang=l;save()}document.documentElement.lang=l;document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));drawKb();trAll(document.body);if(!$('vMenu').classList.contains('hide'))menu();else hud()}
+function setLang(l,user){LANG=l;if(user){P.lang=l;P.kl=LANGKL[l];save()}document.documentElement.lang=l;document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));drawKb();trAll(document.body);if(!$('vMenu').classList.contains('hide'))menu();else hud()}
 
 const COL={1:'#ff3b30',2:'#af52de',3:'#00b4a8',4:'#007aff',5:'#ff9500',6:'#ff2d78'};
 const MODS={1:'Lecture et enregistrement',2:'Modes et outils',3:'Sélection et navigation',4:'Édition de clips',5:'Session, zoom et fenêtres',6:'Pistes, mix et automation'};
@@ -798,8 +798,9 @@ const LAYS={
 const KCODES=['Backquote',...'1234567890'.split('').map(d=>'Digit'+d),'Minus','Equal',...'QWERTYUIOPASDFGHJKLZXCVBNM'.split('').map(l=>'Key'+l),'BracketLeft','BracketRight','Backslash','Semicolon','Quote','Comma','Period','Slash'];
 const lmKind=()=>{if(!LM)return null;const q=LM.get('KeyQ'),sc=LM.get('Semicolon');return q==='a'?'azerty':sc==='ñ'?'es':q==='q'?'qwerty':null};
 const autoKl=()=>lmKind()||(/^fr(-fr|-be|-lu|-mc)?$/i.test((navigator.languages||[navigator.language||''])[0]||'')||LANG==='fr'&&!/-(ca|ch)$/i.test(navigator.language||'')?'azerty':LANG==='es'?'es':'qwerty');
-const KL=()=>P.kl||autoKl();
-const useLM=()=>!P.kl&&LM&&lmKind()===KL();
+const LANGKL={fr:'azerty',en:'qwerty',es:'es'};
+const KL=()=>P.kl||LANGKL[LANG]||autoKl();
+const useLM=()=>LM&&lmKind()===KL();
 function chOf(c){
   if(useLM()){const v=LM.get(c);if(v)return v.toLowerCase()}
   const t=LAYS[KL()+(P.mac&&LAYS[KL()+'Mac']?'Mac':'')]||{};
