@@ -1,0 +1,50 @@
+-- Music Creative Factory · Pro Tools Challenge
+-- Comptes joueurs et classement en ligne. À coller dans Supabase › SQL Editor › New query › Run.
+
+-- 1. Profils : un par joueur, avec sa progression (XP, étoiles, Métiers, scores locaux)
+create table if not exists public.profiles (
+  id          uuid primary key references auth.users on delete cascade,
+  pseudo      text not null check (char_length(pseudo) between 2 and 18),
+  progress    jsonb not null default '{}'::jsonb,
+  updated_at  timestamptz not null default now()
+);
+
+-- 2. Scores : une ligne par partie terminée (concours, Métiers, inversé, contre-la-montre)
+create table if not exists public.scores (
+  id          bigint generated always as identity primary key,
+  user_id     uuid not null default auth.uid() references auth.users on delete cascade,
+  pseudo      text not null check (char_length(pseudo) between 1 and 18),
+  mode        text not null check (char_length(mode) <= 60),
+  score       integer not null check (score between 1 and 100000),
+  detail      text check (char_length(detail) <= 60),
+  created_at  timestamptz not null default now()
+);
+create index if not exists scores_rank on public.scores (score desc);
+
+-- 3. Sécurité : chacun ne lit et n'écrit que son profil ; tout le monde lit le classement ;
+--    seul un joueur connecté publie, et uniquement en son nom.
+alter table public.profiles enable row level security;
+alter table public.scores   enable row level security;
+
+drop policy if exists "profil lu par son joueur"      on public.profiles;
+drop policy if exists "profil créé par son joueur"    on public.profiles;
+drop policy if exists "profil modifié par son joueur" on public.profiles;
+create policy "profil lu par son joueur"      on public.profiles for select to authenticated using (auth.uid() = id);
+create policy "profil créé par son joueur"    on public.profiles for insert to authenticated with check (auth.uid() = id);
+create policy "profil modifié par son joueur" on public.profiles for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
+
+drop policy if exists "classement public"         on public.scores;
+drop policy if exists "score publié par son joueur" on public.scores;
+create policy "classement public"           on public.scores for select to anon, authenticated using (true);
+create policy "score publié par son joueur" on public.scores for insert to authenticated with check (auth.uid() = user_id);
+
+-- 4. Limite anti-abus : 30 scores par joueur et par heure au maximum
+create or replace function public.limite_scores() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if (select count(*) from public.scores where user_id = new.user_id and created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'Trop de scores envoyés : réessaie plus tard';
+  end if;
+  return new;
+end $$;
+drop trigger if exists scores_limite on public.scores;
+create trigger scores_limite before insert on public.scores for each row execute function public.limite_scores();
