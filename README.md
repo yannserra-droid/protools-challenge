@@ -11,7 +11,7 @@ Tout le jeu tient dans `index.html` (aucun serveur, aucune base de données).
 
 ## Hébergement
 - GitHub Pages, branche `main`, dossier racine.
-- Sous-domaine personnalisé déclaré dans le fichier `CNAME` et dans **Settings › Pages**.
+- Sous-domaine : https://challenge.music-creative-factory.com (fichier `CNAME` et **Settings › Pages**).
 - Côté IONOS : enregistrement DNS de type CNAME qui pointe le sous-domaine vers `yannserra-droid.github.io`.
 
 Raccourcis d'après le guide officiel Avid Pro Tools Shortcuts 2025.10.
