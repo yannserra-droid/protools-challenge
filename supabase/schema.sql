@@ -48,3 +48,9 @@ begin
 end $$;
 drop trigger if exists scores_limite on public.scores;
 create trigger scores_limite before insert on public.scores for each row execute function public.limite_scores();
+
+-- 5. Détecteur de jeu automatisé : note 0-100 et indices relevés ; les parties notées 60+ restent hors classement
+alter table public.scores add column if not exists bot smallint not null default 0 check (bot between 0 and 100);
+alter table public.scores add column if not exists flags text check (char_length(flags) <= 200);
+drop policy if exists "classement public" on public.scores;
+create policy "classement public" on public.scores for select to anon, authenticated using (bot < 60);

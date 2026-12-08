@@ -25,4 +25,4 @@ Raccourcis d'après le guide officiel Avid Pro Tools Shortcuts 2025.10.
    `const SB={url:'https://xxxx.supabase.co',key:'eyJ...'};`
    La clé `anon` est faite pour être publique ; ne mets jamais la clé `service_role` dans le site.
 
-Tant que `SB` est vide, le jeu fonctionne comme avant (progression enregistrée dans le navigateur) et le bouton « Se connecter » reste masqué.
+Projet Supabase en service : `protools-challenge` (Paris), branché dans `index.html`.
