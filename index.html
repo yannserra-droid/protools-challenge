@@ -313,10 +313,10 @@ footer{font-size:13px;color:var(--mute);padding-bottom:28px}
 </style>
 <section class="deck" aria-label="Clavier affiché">
   <div class="kbwrap"><div class="kb" id="kb"></div></div>
-  <div class="legend"><span style="--c:#ff3b30">Transport</span><span style="--c:#af52de">Modes et outils</span><span style="--c:#007aff">Édition</span><span style="--c:#30b158">Commands Focus</span><span style="--c:#ff9500">Fenêtres et navigation</span><span>Clique sur ⌘, ⌥ ou ⇧ pour les verrouiller, puis sur la touche.</span></div>
+  <div class="legend"><span style="--c:#ff3b30">Transport</span><span style="--c:#af52de">Modes et outils</span><span style="--c:#007aff">Édition</span><span style="--c:#ff9500">Fenêtres et navigation</span><span>Clique sur ⌘, ⌥ ou ⇧ pour les verrouiller, puis sur la touche.</span></div>
 </section>
 </main>
-<footer class="wrap">Raccourcis d'après le guide officiel Avid Pro Tools Shortcuts 2025.10. Quand le navigateur ou le système intercepte un raccourci (⌘ + H, ⌘ + M, ⌘ + Espace…), compose-le sur le clavier affiché. Progression et scores enregistrés dans ce navigateur.</footer>
+<footer class="wrap">Raccourcis d'après le guide officiel Avid : <a href="https://resources.avid.com/SupportFiles/PT/Pro_Tools_Shortcuts_2025.10.pdf" target="_blank" rel="noopener" style="color:var(--blue)">Pro Tools Shortcuts Guide 2025.10 (PDF)</a>. Quand le navigateur ou le système intercepte un raccourci (⌘ + H, ⌘ + M, ⌘ + Espace…), compose-le sur le clavier affiché. Progression et scores enregistrés dans ce navigateur.</footer>
 
 <style>
 .ov{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);display:grid;place-items:center;padding:16px;z-index:9;backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)}
@@ -330,8 +330,8 @@ footer{font-size:13px;color:var(--mute);padding-bottom:28px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const COL={1:'#ff3b30',2:'#af52de',3:'#007aff',4:'#30b158',5:'#ff9500'};
-const MODS={1:'Transport et lecture',2:'Modes et outils',3:'Édition de clips',4:'Commands Focus',5:'Fenêtres et navigation'};
+const COL={1:'#ff3b30',2:'#af52de',3:'#007aff',4:'#ff9500'};
+const MODS={1:'Transport et lecture',2:'Modes et outils',3:'Édition de clips',4:'Fenêtres et navigation'};
 // c : combos acceptés (C = ⌘/Ctrl, A = ⌥/Alt, S = Maj). w : variante Windows. r : raccourci souvent intercepté par le système.
 const CH=[
 {m:1,t:'Lance ou arrête la lecture',c:['Space'],x:'La barre d\'espace lance et arrête la lecture.'},
@@ -363,34 +363,31 @@ const CH=[
 {m:3,t:'Annule la dernière action',c:['C+KeyZ','KeyZ'],x:'⌘/Ctrl + Z, ou Z en Commands Focus.'},
 {m:3,t:'Rétablis l\'action annulée',c:['C+S+KeyZ'],x:'⌘/Ctrl + Maj + Z.'},
 {m:3,t:'Enregistre ta session',c:['C+KeyS'],x:'⌘/Ctrl + S, toutes les 10 minutes.'},
-{m:4,t:'Active le Commands Keyboard Focus',c:['C+A+Digit1'],x:'⌘ + ⌥ + 1 / Ctrl + Alt + 1, ou le bouton a–z.'},
-{m:4,f:1,t:'Rogne le début du clip jusqu\'au curseur',c:['KeyA'],x:'A : Trim Start.'},
-{m:4,f:1,t:'Rogne la fin du clip jusqu\'au curseur',c:['KeyS'],x:'S : Trim End.'},
-{m:4,f:1,t:'Fondu d\'entrée jusqu\'au curseur',c:['KeyD'],x:'D : Fade from Start.'},
-{m:4,f:1,t:'Fondu croisé sans boîte de dialogue',c:['KeyF'],x:'F : Crossfade.'},
-{m:4,f:1,t:'Fondu de sortie du curseur à la fin du clip',c:['KeyG'],x:'G : Fade Out to End.'},
-{m:4,f:1,t:'Sépare le clip',c:['KeyB','C+KeyE'],x:'B en Commands Focus, ou ⌘/Ctrl + E.'},
-{m:4,f:1,t:'Copie',c:['KeyC','C+KeyC'],x:'C en Commands Focus, ou ⌘/Ctrl + C.'},
-{m:4,f:1,t:'Coupe',c:['KeyX','C+KeyX'],x:'X en Commands Focus, ou ⌘/Ctrl + X.'},
-{m:4,f:1,t:'Colle',c:['KeyV','C+KeyV'],x:'V en Commands Focus, ou ⌘/Ctrl + V.'},
+{m:3,t:'Active le Commands Keyboard Focus',c:['C+A+Digit1'],x:'⌘ + ⌥ + 1 / Ctrl + Alt + 1, ou le bouton a–z.'},
+{m:3,f:1,t:'Rogne le début du clip jusqu\'au curseur',c:['KeyA'],x:'A : Trim Start.'},
+{m:3,f:1,t:'Rogne la fin du clip jusqu\'au curseur',c:['KeyS'],x:'S : Trim End.'},
+{m:3,f:1,t:'Fondu d\'entrée jusqu\'au curseur',c:['KeyD'],x:'D : Fade from Start.'},
+{m:3,f:1,t:'Fondu croisé sans boîte de dialogue',c:['KeyF'],x:'F : Crossfade.'},
+{m:3,f:1,t:'Fondu de sortie du curseur à la fin du clip',c:['KeyG'],x:'G : Fade Out to End.'},
+{m:3,f:1,t:'Copie la sélection',c:['KeyC','C+KeyC'],x:'C en Commands Focus, ou ⌘/Ctrl + C.'},
+{m:3,f:1,t:'Coupe la sélection',c:['KeyX','C+KeyX'],x:'X en Commands Focus, ou ⌘/Ctrl + X.'},
+{m:3,f:1,t:'Colle le presse-papiers',c:['KeyV','C+KeyV'],x:'V en Commands Focus, ou ⌘/Ctrl + V.'},
 {m:4,f:1,t:'Monte sur la piste précédente',c:['KeyP'],x:'P : piste précédente.'},
 {m:4,f:1,t:'Descends sur la piste suivante',c:['Semicolon'],x:'; : piste suivante.'},
 {m:4,f:1,t:'Saute à l\'édition précédente',c:['KeyL'],x:'L : édition précédente.'},
 {m:4,f:1,t:'Saute à l\'édition suivante',c:['Quote'],x:'\' : édition suivante.'},
-{m:4,f:1,t:'Zoome en avant',c:['KeyT','C+BracketRight'],x:'T en Commands Focus, ou ⌘/Ctrl + ].'},
-{m:4,f:1,t:'Dézoome',c:['KeyR','C+BracketLeft'],x:'R en Commands Focus, ou ⌘/Ctrl + [.'},
 {m:4,f:1,t:'Bascule de zoom sur la sélection',c:['KeyE'],x:'E : Zoom Toggle.'},
-{m:5,t:'Bascule entre les fenêtres Edit et Mix',c:['C+Equal'],x:'⌘/Ctrl + =.'},
-{m:5,t:'Ouvre la fenêtre Transport',c:['C+Numpad1'],x:'⌘/Ctrl + 1 du pavé numérique.'},
-{m:5,t:'Ouvre la fenêtre Memory Locations',c:['C+Numpad5'],x:'⌘/Ctrl + 5 du pavé numérique.'},
-{m:5,t:'Pose un marqueur ici',c:['NumpadEnter'],x:'Entrée du pavé numérique.'},
-{m:5,t:'Crée de nouvelles pistes',c:['C+S+KeyN'],r:1,x:'⌘/Ctrl + Maj + N.'},
-{m:5,t:'Lance le Bounce Mix',c:['C+A+KeyB'],x:'⌘ + ⌥ + B / Ctrl + Alt + B.'},
-{m:5,t:'Zoome horizontalement en avant',c:['C+BracketRight','KeyT'],x:'⌘/Ctrl + ], ou T en Commands Focus.'},
-{m:5,t:'Zoome horizontalement en arrière',c:['C+BracketLeft','KeyR'],x:'⌘/Ctrl + [, ou R en Commands Focus.'},
-{m:5,t:'Active Tab to Transients',c:['C+A+Tab'],w:['C+A+KeyT'],r:1,x:'⌘ + ⌥ + Tab sur Mac, Ctrl + Alt + T sous Windows.'},
-{m:5,t:'Lie la timeline et la sélection d\'édition',c:['S+Slash'],x:'Maj + /.'},
-{m:5,t:'Saute à la prochaine limite de clip',c:['Tab'],x:'Tab (au prochain transitoire si Tab to Transients est actif).'}
+{m:4,t:'Bascule entre les fenêtres Edit et Mix',c:['C+Equal'],x:'⌘/Ctrl + =.'},
+{m:4,t:'Ouvre la fenêtre Transport',c:['C+Numpad1'],x:'⌘/Ctrl + 1 du pavé numérique.'},
+{m:4,t:'Ouvre la fenêtre Memory Locations',c:['C+Numpad5'],x:'⌘/Ctrl + 5 du pavé numérique.'},
+{m:4,t:'Pose un marqueur ici',c:['NumpadEnter'],x:'Entrée du pavé numérique.'},
+{m:4,t:'Crée de nouvelles pistes',c:['C+S+KeyN'],r:1,x:'⌘/Ctrl + Maj + N.'},
+{m:4,t:'Lance le Bounce Mix',c:['C+A+KeyB'],x:'⌘ + ⌥ + B / Ctrl + Alt + B.'},
+{m:4,t:'Zoome horizontalement en avant',c:['C+BracketRight','KeyT'],x:'⌘/Ctrl + ], ou T en Commands Focus.'},
+{m:4,t:'Zoome horizontalement en arrière',c:['C+BracketLeft','KeyR'],x:'⌘/Ctrl + [, ou R en Commands Focus.'},
+{m:4,t:'Active Tab to Transients',c:['C+A+Tab'],w:['C+A+KeyT'],r:1,x:'⌘ + ⌥ + Tab sur Mac, Ctrl + Alt + T sous Windows.'},
+{m:4,t:'Lie la timeline et la sélection d\'édition',c:['S+Slash'],x:'Maj + /.'},
+{m:4,t:'Saute à la prochaine limite de clip',c:['Tab'],x:'Tab (au prochain transitoire si Tab to Transients est actif).'}
 ];
 
 // Parcours métiers : défis joués dans l'ordre, chacun avec son principe (h = chapitre)
@@ -465,7 +462,7 @@ drum:{n:'Recaler une batterie',d:'Guide de découverte',c:'#ff453a',q:[
 {h:'4 · Finir',t:'Consolide le résultat',c:['A+S+Digit3'],l:'Fige l\'édition en un seul fichier par piste.',x:'⌥/Alt + Maj + 3.'}]}};
 const PROK=Object.keys(PRO);let spec='rec';
 const RANKS=[[0,'Stagiaire studio','Tu découvres la cabine. Le café, c\'est toi.'],[1500,'Assistant son','On te confie le câblage et les premières sessions.'],[4000,'Opérateur Pro Tools','Les outils répondent au doigt et à l\'œil.'],[8000,'Monteur son','Tu coupes, recolles et fondus sans lâcher l\'écoute.'],[14000,'Ingénieur du son','Les artistes te demandent par ton prénom.'],[22000,'Mixeur','La console est une extension de tes mains.'],[32000,'Légende du studio','Ton nom est gravé sur le disque d\'or.']];
-const STAGES=[{m:1,n:'Session 1',d:'Transport',T:8},{m:2,n:'Session 2',d:'Modes et outils',T:7},{m:3,n:'Session 3',d:'Édition de clips',T:6},{m:4,n:'Session 4',d:'Commands Focus',T:6},{m:5,n:'Session 5',d:'Fenêtres et navigation',T:5},{m:0,n:'Master session',d:'Tout mélangé, 12 défis',T:4.5}];
+const STAGES=[{m:1,n:'Session 1',d:'Transport',T:8},{m:2,n:'Session 2',d:'Modes et outils',T:7},{m:3,n:'Session 3',d:'Édition de clips',T:6},{m:4,n:'Session 4',d:'Fenêtres et navigation',T:5},{m:0,n:'Master session',d:'Tout mélangé, 12 défis',T:4.5}];
 const KEYM={};CH.forEach(c=>c.c.concat(c.w||[]).forEach(s=>{const k=s.split('+').pop();KEYM[k]=KEYM[k]||c.m}));
 
 let P={name:'',mac:/Mac|iPhone|iPad/.test(navigator.userAgent),xp:0,stars:[0,0,0,0,0,0],board:[],muted:false};
@@ -558,8 +555,8 @@ function menu(){
   const lock='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
   $('subT').textContent=mode==='pro'?'2. Choisis ton métier':mode==='career'?'2. Choisis ta session':mode==='train'?'2. Choisis ton module':'2. La règle';
   if(mode==='pro'){P.pro=P.pro||{};$('subPick').innerHTML=`<div class="path" style="--n:6;--pc:var(--line);--pp:0%">${PROK.map(k=>{const o=PRO[k],st=P.pro[k]||0;return `<button class="node open" data-p="${k}" aria-pressed="${k===spec}" style="--sc:${o.c}"><span class="n" style="font-size:13px">${{rec:'REC',mix:'MIX',post:'POST',compo:'MIDI',mark:'MARK',drum:'DRUM'}[k]}</span><b>${o.n}</b><span class="st">${'★'.repeat(st)}<i>${'★'.repeat(3-st)}</i></span></button>`}).join('')}</div><div class="info" style="--sc:${PRO[spec].c}"><span class="big2">${PRO[spec].q.length}</span><span><b>${PRO[spec].n}</b> · ${PRO[spec].d}. Les défis suivent l'ordre du métier, avec le principe affiché à chaque étape.</span></div>`}
-  else if(mode==='career'){const done=P.stars.filter(Boolean).length;$('subPick').innerHTML=`<div class="path" style="--n:6;--pc:${SC[Math.min(5,done)]};--pp:${done/5*100}%">${STAGES.map((st,i)=>{const lk=i&&!P.stars[i-1];return `<button class="node ${lk?'':'open'}" data-s="${i}" ${lk?'disabled':''} aria-pressed="${i===stage}" style="--sc:${SC[i]}"><span class="n">${lk?lock:(i<5?i+1:'M')}</span><b>${i<5?st.d:'Master'}</b><span class="st">${'★'.repeat(P.stars[i])}<i>${'★'.repeat(3-P.stars[i])}</i></span></button>`}).join('')}</div>`}
-  else if(mode==='train')$('subPick').innerHTML=`<div class="path" style="--n:5;--pc:var(--line);--pp:0%">${[1,2,3,4,5].map(m=>`<button class="node open" data-t="${m}" aria-pressed="${m===tmod}" style="--sc:${COL[m]}"><span class="n">${m}</span><b>${MODS[m]}</b></button>`).join('')}</div>`;
+  else if(mode==='career'){const done=P.stars.filter(Boolean).length;$('subPick').innerHTML=`<div class="path" style="--n:${STAGES.length};--pc:${SC[Math.min(STAGES.length-1,done)]};--pp:${done/(STAGES.length-1)*100}%">${STAGES.map((st,i)=>{const lk=i&&!P.stars[i-1];return `<button class="node ${lk?'':'open'}" data-s="${i}" ${lk?'disabled':''} aria-pressed="${i===stage}" style="--sc:${SC[i]}"><span class="n">${lk?lock:(i<STAGES.length-1?i+1:'M')}</span><b>${i<STAGES.length-1?st.d:'Master'}</b><span class="st">${'★'.repeat(P.stars[i])}<i>${'★'.repeat(3-P.stars[i])}</i></span></button>`}).join('')}</div>`}
+  else if(mode==='train')$('subPick').innerHTML=`<div class="path" style="--n:4;--pc:var(--line);--pp:0%">${[1,2,3,4].map(m=>`<button class="node open" data-t="${m}" aria-pressed="${m===tmod}" style="--sc:${COL[m]}"><span class="n">${m}</span><b>${MODS[m]}</b></button>`).join('')}</div>`;
   else if(mode==='reverse')$('subPick').innerHTML=`<div class="info" style="--sc:${MC.reverse[1]}"><span class="big2">4</span><span>Le clavier allume un raccourci : choisis la bonne fonction parmi 4 propositions. 8 secondes, 3 vies.</span></div>`;
   else $('subPick').innerHTML=`<div class="info" style="--sc:${MC.arcade[1]}"><span class="big2">60 s</span><span>Enchaîne un maximum de raccourcis. Ton record : <b>${(P.board.filter(b=>b.mode==='Contre-la-montre')[0]||{s:0}).s.toLocaleString('fr-FR')}</b> points.</span></div>`;
   $('kbChk').classList.toggle('ok',KB.ok);$('kbChkT').textContent=KB.ok?'Clavier prêt':KB.skip?'Clavier affiché':'À vérifier';
@@ -692,7 +689,7 @@ function finish(){
   const acc=G.done?Math.round(G.ok/G.done*100):0,avg=G.rts.length?G.rts.reduce((a,b)=>a+b,0)/G.rts.length:0;
   let stars=0,passed=false,msg;
   if(G.mode==='career'){const need=G.q.length-1;passed=G.ok>=need&&G.lives>0;stars=!passed?0:G.ok===G.q.length&&avg<2.5&&!G.hints?3:G.ok===G.q.length||avg<3?2:1;
-    P.stars[stage]=Math.max(P.stars[stage],stars);msg=passed?(stage<5?'Session validée : la suivante est débloquée.':'Master session validée. Respect.'):`Il faut ${need} bonnes réponses sur ${G.q.length} sans perdre tes 3 vies. Révise les raccourcis ci-contre et retente.`}
+    P.stars[stage]=Math.max(P.stars[stage],stars);msg=passed?(stage<STAGES.length-1?'Session validée : la suivante est débloquée.':'Master session validée. Respect.'):`Il faut ${need} bonnes réponses sur ${G.q.length} sans perdre tes 3 vies. Révise les raccourcis ci-contre et retente.`}
   else if(G.mode==='pro'){P.pro=P.pro||{};const r=G.ok/G.q.length;stars=r===1&&!G.hints?3:r>=.9?2:r>=.75?1:0;P.pro[spec]=Math.max(P.pro[spec]||0,stars);msg=stars?`${PRO[spec].n} : ${G.ok} sur ${G.q.length}. Rejoue pour viser les 3 étoiles.`:`${G.ok} sur ${G.q.length} : relis les principes et retente, il faut 75 % pour une étoile.`}
   else msg=G.mode==='arcade'?`${G.ok} raccourcis trouvés en une minute.`:G.mode==='reverse'?`${G.ok} fonctions reconnues sur ${G.done}.`:`Entraînement terminé : ${G.ok} sur ${G.done} trouvés. Passe au concours pour gagner des points.`;
   const r0=rankOf(P.xp);P.xp+=G.score;const r1=rankOf(P.xp);
@@ -703,7 +700,7 @@ function finish(){
   $('rScore').textContent=G.score.toLocaleString('fr-FR')+' pts';$('rMsg').textContent=msg;
   $('rAcc').textContent=acc+' %';$('rRt').textContent=avg?avg.toFixed(1).replace('.',',')+' s':'–';$('rCb').textContent=G.best;
   const seen=new Set();$('rMiss').innerHTML=G.miss.filter(c=>!seen.has(c)&&seen.add(c)).map(c=>`<li><span>${c.t}</span><span>${chips(lab(comboOf(c)[0]))}</span></li>`).join('')||'<li>Aucune erreur : sans faute !</li>';
-  $('rNext').classList.toggle('hide',!(G.mode==='career'&&passed&&stage<5));
+  $('rNext').classList.toggle('hide',!(G.mode==='career'&&passed&&stage<STAGES.length-1));
   view('vRes');hud();
   if(r1>r0)setTimeout(()=>promo(r1),500);
 }
@@ -739,7 +736,7 @@ $('kb').addEventListener('click',e=>{
 $('hintBtn').onclick=()=>{if(!playing())return;G.hint=true;$('hintBtn').disabled=true;if(G.cur.q){keyEl(G.cur.q[G.si])?.classList.add('hint');$('pHint').textContent='Séquence de '+G.cur.q.length+' touches';return}const s=comboOf(G.cur)[0].split('+');keyEl(s.pop())?.classList.add('hint');$('pHint').textContent=s.length?`Avec ${s.length} modificateur${s.length>1?'s':''}`:'Sans modificateur'};
 $('nextBtn').onclick=()=>{clearTimeout(G&&G.auto);next()};
 $('quitBtn').onclick=()=>{if(G&&G.done)finish();else menu()};
-$('rAgain').onclick=start;$('rMenu').onclick=menu;$('rNext').onclick=()=>{stage=Math.min(5,stage+1);start()};
+$('rAgain').onclick=start;$('rMenu').onclick=menu;$('rNext').onclick=()=>{stage=Math.min(STAGES.length-1,stage+1);start()};
 $('goBtn').onclick=start;$('ovBtn').onclick=()=>$('ov').classList.add('hide');
 document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;P.name=$('pname').value.trim();menu()});
 $('subPick').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b||b.disabled)return;if(b.dataset.s)stage=+b.dataset.s;if(b.dataset.p)spec=b.dataset.p;if(b.dataset.t)tmod=+b.dataset.t;P.name=$('pname').value.trim();menu()});
@@ -751,7 +748,7 @@ $('pname').addEventListener('input',()=>{P.name=$('pname').value.trim();$('whoNa
 const boot=d=>{
   try{const s=JSON.parse(localStorage.getItem('mcptc-v1')||'null');if(s)P={...P,...s}}catch(e){}
   if(d&&d.P)P={...P,...d.P};
-  stage=Math.max(0,P.stars.findIndex(s=>!s));if(stage<0)stage=5;
+  stage=Math.max(0,P.stars.findIndex(s=>!s));if(stage<0)stage=STAGES.length-1;
   drawKb();menu();
   ['KeyE','MetaLeft'].forEach(c=>keyEl(P.mac?c:c==='MetaLeft'?'ControlLeft':c)?.classList.add('sol'));
   setTimeout(()=>document.querySelectorAll('.k.sol').forEach(k=>!G&&k.classList.remove('sol')),2600);
