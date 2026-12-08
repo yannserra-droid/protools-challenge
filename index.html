@@ -314,8 +314,10 @@ h1.fun{font-weight:800;font-size:clamp(28px,3.6vw,38px);letter-spacing:-.02em}
 .k.fn{height:32px;font-size:13px}
 .k.md{background:var(--md)}
 .k.dn,.k:active{transform:translateY(1px);background:color-mix(in srgb,var(--cap) 85%,var(--blue));box-shadow:0 0 0 var(--capsh)}
-.k.md.latch{background:var(--blue);color:#fff}
+.k.md.latch,.k.md.dn{background:#0a84ff!important;color:#fff!important;box-shadow:0 0 0 4px #0a84ff55,0 0 18px #0a84ffaa!important;transform:translateY(1px)}
 .k.sol{background:var(--ok)!important;color:#fff!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 30%,transparent)!important}
+.k.md.lit{animation:modp 1.1s ease-in-out infinite;font-weight:800}
+@keyframes modp{50%{box-shadow:0 0 0 7px #0a84ff40,0 0 26px #0a84ffcc}}
 .k.lit{background:var(--lc)!important;color:#fff!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 30%,transparent),0 4px 14px color-mix(in srgb,var(--lc) 45%,transparent)!important}
 .k.hint{animation:hb 1s infinite}
 @keyframes hb{50%{box-shadow:0 0 0 4px #ff9f0a}}
@@ -617,7 +619,7 @@ function next(){
   document.querySelectorAll('.k.lit').forEach(k=>k.classList.remove('lit'));
   const rev=G.mode==='reverse';document.body.classList.toggle('rev',rev);if(rev&&G.i===0)window.scrollTo({top:0});$('choices').classList.toggle('hide',!rev);$('typed').classList.toggle('hide',rev);$('hintBtn').classList.toggle('hide',rev);
   if(rev){$('prompt').textContent='Quelle fonction lance ce raccourci ?';$('ctx').textContent='Lis le raccourci allumé sur le clavier, puis clique la bonne réponse ou tape 1, 2, 3 ou 4.';
-    const s=comboOf(ch)[0].split('+'),code=s.pop();keyLit(code,COL[ch.m]);s.forEach(m=>keyLit(m==='S'?'ShiftLeft':m==='A'?'AltLeft':(P.mac?'MetaLeft':'ControlLeft'),'#1d1d1f'));
+    const s=comboOf(ch)[0].split('+'),code=s.pop();keyLit(code,COL[ch.m]);s.forEach(m=>keyLit(m==='S'?'ShiftLeft':m==='A'?'AltLeft':(P.mac?'MetaLeft':'ControlLeft'),'#0a84ff'));
     const others=shuffle(CH.filter(c=>c!==ch&&!comboOf(c).some(x=>comboOf(ch).includes(x)))).sort((a,b)=>(b.m===ch.m)-(a.m===ch.m)).slice(0,3);G.opts=shuffle([ch,...others]);
     $('choices').innerHTML=G.opts.map((o,i)=>`<button class="cho" data-i="${i}"><kbd>${i+1}</kbd><span>${o.t}</span></button>`).join('')}
   $('typed').innerHTML='<span class="empty">Tape le raccourci…</span>';
