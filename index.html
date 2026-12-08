@@ -1182,7 +1182,13 @@ $('acForgot').onclick=async()=>{const mail=$('acMail').value.trim();
   if(CAPTCHA_SITEKEY&&!tsTok)return acMsg(T('Coche la vérification « Je ne suis pas un robot ».'));
   try{await sb('/auth/v1/recover?redirect_to='+encodeURIComponent(RET()),{method:'POST',auth:false,body:{email:mail,...tsBody()}});tsReset();acMsg(T('Si un compte existe, un lien de réinitialisation vient de partir.'),true)}catch(err){acMsg(errTxt(err))}
 };
-$('acOutBtn').onclick=async()=>{try{await sb('/auth/v1/logout',{method:'POST'})}catch(e){}AU=null;auSave();acctUI();closeAcct();if(!G)menu()};
+$('acOutBtn').onclick=async()=>{try{await sb('/auth/v1/logout',{method:'POST'})}catch(e){}
+  clearTimeout(pushT);AU=null;auSave();
+  // la progression du compte reste en ligne : on remet ce poste en mode invité (préférences gardées)
+  P={name:'',mac:P.mac,xp:0,stars:STAGES.map(()=>0),pro:{},board:[],muted:P.muted,lang:P.lang,kl:P.kl,klLang:P.klLang,lock:P.lock};
+  try{localStorage.setItem('mcptc-v1',JSON.stringify(P))}catch(e){}
+  $('pname').value='';stage=0;BOARD='local';document.querySelectorAll('#bSeg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.b==='local'));
+  acctUI();closeAcct();if(G){G=null;cancelAnimationFrame(raf)}menu();hud()};
 $('muteBtn').onclick=()=>{P.muted=!P.muted;save();hud()};
 $('pname').addEventListener('input',()=>{P.name=$('pname').value.trim();$('whoName').textContent=P.name||'Invité'});
 
