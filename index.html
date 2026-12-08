@@ -765,7 +765,7 @@ function suKey(e){
   const k=keyEl(e.code);if(k){k.classList.add('dn');setTimeout(()=>k.classList.remove('dn'),180)}
   if(/^F([1-9]|1[0-2])$/.test(e.code)){e.preventDefault();KB.keys.add(e.code)}
   if(e.code==='Space'&&(P.mac?e.metaKey:e.ctrlKey)){e.preventDefault();KB.sp=true}
-  if((e.code==='Digit3'||e.code==='Numpad3')&&e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();KB.as=true}
+  if((e.code==='Digit3'||e.code==='Numpad3')&&e.altKey&&e.shiftKey&&!e.metaKey&&(!e.ctrlKey||(e.getModifierState&&e.getModifierState('AltGraph')))){e.preventDefault();KB.as=true}
   suRender()}
 function suRender(){
   const fnOk=FNEED.every(f=>KB.keys.has(f)),miss=FNEED.filter(f=>!KB.keys.has(f));
@@ -829,6 +829,7 @@ window.addEventListener('keydown',e=>{
   if(G.mode==='reverse'){const n=+(e.code.replace(/^(Digit|Numpad)/,''));if(n>=1&&n<=4)pick(n-1);return}
   if(G.cur.q){seqKey({m:new Set([e.shiftKey&&'S',e.altKey&&'A',(P.mac?e.metaKey:e.ctrlKey)&&'C'].filter(Boolean)),code:e.code});return}
   const m=new Set();if(e.shiftKey)m.add('S');if(e.altKey)m.add('A');if(P.mac?e.metaKey:e.ctrlKey)m.add('C');if(P.mac?e.ctrlKey:e.metaKey)m.add('X');
+  if(!P.mac&&e.getModifierState&&e.getModifierState('AltGraph')){m.delete('C');m.add('A')}
   answer({m,code:e.code,key:e.key});
 },{capture:true});
 const up=e=>{if(G&&G.state!=='end'&&(e.key==='Alt'||e.key==='Meta'))e.preventDefault();const el=keyEl(e.code);el&&el.classList.remove('dn');if(e.key==='Meta'||!e.code)document.querySelectorAll('.k.dn').forEach(k=>k.classList.remove('dn'))};
