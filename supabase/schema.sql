@@ -54,3 +54,16 @@ alter table public.scores add column if not exists bot smallint not null default
 alter table public.scores add column if not exists flags text check (char_length(flags) <= 200);
 drop policy if exists "classement public" on public.scores;
 create policy "classement public" on public.scores for select to anon, authenticated using (bot < 60);
+
+-- 6. Retours des joueurs (bouton « Ton avis ») : écriture par tous, lecture réservée au tableau de bord
+create table if not exists public.feedback (
+  id bigint generated always as identity primary key, created_at timestamptz not null default now(),
+  kind text not null check (kind in ('bug','raccourci','idee','autre')),
+  message text not null check (char_length(message) between 5 and 3000),
+  email text check (email is null or (char_length(email) <= 200 and email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$')),
+  context jsonb not null default '{}'::jsonb check (pg_column_size(context) < 4000),
+  user_id uuid default auth.uid(),
+  status text not null default 'nouveau' check (status in ('nouveau','en cours','traité','rejeté')));
+alter table public.feedback enable row level security;
+create policy "feedback envoyé par tous" on public.feedback for insert to anon, authenticated
+  with check (status = 'nouveau' and (user_id is null or user_id = (select auth.uid())));
