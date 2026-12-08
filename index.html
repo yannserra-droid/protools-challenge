@@ -29,6 +29,29 @@ button:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var
 .btn.main:hover{background:color-mix(in srgb,var(--blue) 88%,#000)}
 .btn:disabled{opacity:.4;cursor:default}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,3vw)}
+body.rev .stage{gap:12px}
+body.rev .card{min-height:0;padding:16px 24px 14px}
+body.rev .ph{margin-bottom:6px}
+body.rev .prompt{font-size:clamp(20px,2.4vw,26px);margin:0 0 2px}
+body.rev .ctx{margin:0 0 8px;font-size:14px}
+body.rev .tline{margin-bottom:10px}
+body.rev .choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:900px){body.rev .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.rev .cho{min-height:48px;font-size:14px;padding:8px 12px}
+body.rev .fb{min-height:0;margin-top:8px;padding:8px 14px;font-size:14px}
+body.rev .acts{margin-top:8px}
+body.rev .top{padding-block:8px}
+body.rev .pop{top:16px}
+body.rev .legend{display:none}
+body.rev .deck{padding:10px}
+body.rev .km,body.rev .kr{gap:5px}
+body.rev .k{height:40px}
+body.rev .k.fn{height:28px}
+body.rev .kp .k{height:auto}
+body.rev .kp{grid-template-rows:28px repeat(4,40px);gap:5px}
+body.rev .ar{grid-template-rows:17px 17px}
+body.rev .ar .k{height:17px}
+body.rev .acts .btn{min-height:40px;padding:6px 18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -546,6 +569,7 @@ function hud(){
   $('muteWave').style.display=P.muted?'none':'';$('hMac').setAttribute('aria-pressed',P.mac);$('hWin').setAttribute('aria-pressed',!P.mac);
 }
 function menu(){
+  document.body.classList.remove('rev');
   G=null;cancelAnimationFrame(raf);view('vMenu');$('lamp').classList.remove('on');
   $('pname').value=P.name;$('pMac').setAttribute('aria-pressed',P.mac);$('pWin').setAttribute('aria-pressed',!P.mac);
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
@@ -591,7 +615,7 @@ function next(){
   $('prompt').textContent=ch.t;
   $('ctx').innerHTML=(ch.l?`<b style="color:var(--ink)">Le principe :</b> ${ch.l} `:'')+(ch.f?'Le Commands Keyboard Focus est activé. ':'')+(ch.r?'<span class="warn">Ton système peut intercepter ce raccourci : compose-le sur le clavier affiché si besoin.</span>':'');
   document.querySelectorAll('.k.lit').forEach(k=>k.classList.remove('lit'));
-  const rev=G.mode==='reverse';$('choices').classList.toggle('hide',!rev);$('typed').classList.toggle('hide',rev);$('hintBtn').classList.toggle('hide',rev);
+  const rev=G.mode==='reverse';document.body.classList.toggle('rev',rev);if(rev&&G.i===0)window.scrollTo({top:0});$('choices').classList.toggle('hide',!rev);$('typed').classList.toggle('hide',rev);$('hintBtn').classList.toggle('hide',rev);
   if(rev){$('prompt').textContent='Quelle fonction lance ce raccourci ?';$('ctx').textContent='Lis le raccourci allumé sur le clavier, puis clique la bonne réponse ou tape 1, 2, 3 ou 4.';
     const s=comboOf(ch)[0].split('+'),code=s.pop();keyLit(code,COL[ch.m]);s.forEach(m=>keyLit(m==='S'?'ShiftLeft':m==='A'?'AltLeft':(P.mac?'MetaLeft':'ControlLeft'),'#1d1d1f'));
     const others=shuffle(CH.filter(c=>c!==ch&&!comboOf(c).some(x=>comboOf(ch).includes(x)))).sort((a,b)=>(b.m===ch.m)-(a.m===ch.m)).slice(0,3);G.opts=shuffle([ch,...others]);
@@ -701,7 +725,7 @@ function finish(){
   $('rAcc').textContent=acc+' %';$('rRt').textContent=avg?avg.toFixed(1).replace('.',',')+' s':'–';$('rCb').textContent=G.best;
   const seen=new Set();$('rMiss').innerHTML=G.miss.filter(c=>!seen.has(c)&&seen.add(c)).map(c=>`<li><span>${c.t}</span><span>${chips(lab(comboOf(c)[0]))}</span></li>`).join('')||'<li>Aucune erreur : sans faute !</li>';
   $('rNext').classList.toggle('hide',!(G.mode==='career'&&passed&&stage<STAGES.length-1));
-  view('vRes');hud();
+  document.body.classList.remove('rev');view('vRes');hud();
   if(r1>r0)setTimeout(()=>promo(r1),500);
 }
 function promo(r){$('ovAv').innerHTML=av(r);$('ovT').textContent=RANKS[r][1];$('ovD').textContent=RANKS[r][2];$('ov').classList.remove('hide');sUp();$('ovBtn').focus()}
