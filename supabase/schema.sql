@@ -67,3 +67,10 @@ create table if not exists public.feedback (
 alter table public.feedback enable row level security;
 create policy "feedback envoyé par tous" on public.feedback for insert to anon, authenticated
   with check (status = 'nouveau' and (user_id is null or user_id = (select auth.uid())));
+
+-- 7. Classement : meilleur score de chaque joueur par mode (la sécurité des scores s'applique à la vue)
+create index if not exists scores_best on public.scores (user_id, mode, score desc) where bot < 60;
+create or replace view public.classement with (security_invoker = true) as
+  select distinct on (user_id, mode) user_id, pseudo, mode, score, created_at
+  from public.scores where bot < 60 order by user_id, mode, score desc, created_at asc;
+grant select on public.classement to anon, authenticated;

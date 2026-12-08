@@ -691,16 +691,23 @@ async function pullProg(){
     if(!G)menu();else hud();
   }catch(e){}
 }
+// scores en attente : gardés dans le navigateur tant que l'envoi n'a pas réussi (réseau coupé, session expirée…)
+const PQ={get(){try{return JSON.parse(localStorage.getItem('mcptc-pending')||'[]')}catch(e){return []}},set(a){try{localStorage.setItem('mcptc-pending',JSON.stringify(a.slice(-30)))}catch(e){}}};
+async function flushScores(){
+  if(!SBON||!AU)return;let q=PQ.get().filter(x=>x.user_id===AU.user.id);if(!q.length)return;
+  if(!await fresh())return;const left=[];
+  for(const x of q){try{await sb('/rest/v1/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:x})}catch(e){if(!(e.status>=400&&e.status<500&&e.status!==401&&e.status!==429))left.push(x)}}
+  PQ.set(PQ.get().filter(x=>x.user_id!==AU.user.id).concat(left));
+}
 async function postScore(sc,mode,det,bn){
   if(!SBON||!AU||!sc)return;
-  try{if(!await fresh())return;await sb('/rest/v1/scores',{method:'POST',headers:{Prefer:'return=minimal'},body:{user_id:AU.user.id,pseudo:pseudoOf().slice(0,18),mode,score:sc,detail:det||null,bot:bn?bn.bot:0,flags:bn&&bn.flags.length?bn.flags.join(' · ').slice(0,200):null}})}catch(e){}
+  PQ.set(PQ.get().concat([{user_id:AU.user.id,pseudo:pseudoOf().slice(0,18),mode,score:Math.min(100000,Math.round(sc)),detail:det?String(det).slice(0,60):null,bot:bn?bn.bot:0,flags:bn&&bn.flags.length?bn.flags.join(' · ').slice(0,200):null}]));
+  await flushScores();if(BOARD==='online')loadOnline();
 }
 let BOARD='local',ONL=null;
 async function loadOnline(){
   $('board').innerHTML=`<tr><td class="empty">${T('Chargement du classement…')}</td></tr>`;$('bNote').textContent='';
-  try{const r=await sb('/rest/v1/scores?select=user_id,pseudo,mode,score,created_at&order=score.desc&limit=300',{auth:false});
-    const best=new Map();for(const x of r||[]){const k=x.user_id+'|'+x.mode;if(!best.has(k))best.set(k,x)}
-    ONL=[...best.values()].slice(0,15);
+  try{ONL=(await sb('/rest/v1/classement?select=user_id,pseudo,mode,score,created_at&order=score.desc,created_at.asc&limit=15',{auth:false}))||[];
   }catch(e){ONL=null}
   if(BOARD==='online'&&!G)drawBoard();
 }
@@ -1150,7 +1157,7 @@ $('acForm').onsubmit=async e=>{e.preventDefault();
       else{acMsg(T('Compte créé ! Clique sur le lien reçu par e-mail, puis connecte-toi.'),true);acMode='in';acctUI()}
     }else{
       setSess(await sb('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:mail,password:pass}}));
-      $('acPass').value='';await pullProg();acctUI();closeAcct();
+      $('acPass').value='';await pullProg();flushScores();acctUI();closeAcct();
     }
   }catch(err){acMsg(errTxt(err))}
   $('acGo').disabled=false;
@@ -1175,7 +1182,8 @@ const boot=d=>{
       setTimeout(()=>{acMode='in';openAcct();acMsg(h.get('error_code')==='otp_expired'?T('Ce lien a déjà servi ou a expiré. Ton adresse est peut-être déjà confirmée : connecte-toi.'):T('Le lien de confirmation n\'a pas fonctionné. Connecte-toi ou demande un nouveau lien.'))},400)}
     if(SBON&&h.get('access_token')){const at=h.get('access_token');
     sb('/auth/v1/user',{headers:{Authorization:'Bearer '+at},auth:false}).then(u=>{setSess({access_token:at,refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600,user:u});history.replaceState(null,'',location.pathname);pullProg();acctUI();setTimeout(()=>{openAcct();$('acMsg2').textContent=T('Adresse e-mail confirmée : bienvenue !');$('acMsg2').className='acmsg ok'},400)}).catch(()=>{})}}catch(e){}
-  drawKb();menu();if(SBON&&AU)pullProg();
+  drawKb();menu();if(SBON&&AU){pullProg();flushScores()}
+  window.addEventListener('online',()=>flushScores());
   ['KeyE','MetaLeft'].forEach(c=>keyEl(P.mac?c:c==='MetaLeft'?'ControlLeft':c)?.classList.add('sol'));
   setTimeout(()=>document.querySelectorAll('.k.sol').forEach(k=>!G&&k.classList.remove('sol')),2600);
 };
