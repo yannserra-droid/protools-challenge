@@ -578,7 +578,7 @@ function start(){
   let pool,T=10,N=8,label;
   if(mode==='career'){const s=STAGES[stage];pool=s.m?CH.filter(c=>c.m===s.m):CH.slice();N=s.m?8:12;T=s.T;label=s.n}
   else if(mode==='arcade'){pool=CH.slice();N=999;T=60;label='Contre-la-montre'}
-  else if(mode==='pro'){pool=PRO[spec].q.map(c=>({...c,m:0,hc:PRO[spec].c,r:c.r||(c.c||[]).some(x=>/(^|\+)X\+/.test(x))}));N=pool.length;T=12;label=PRO[spec].n}
+  else if(mode==='pro'){pool=PRO[spec].q.map(c=>({...c,m:0,hc:PRO[spec].c,r:c.r||(c.c||[]).some(x=>/(^|\+)X\+/.test(x))}));N=pool.length;T=10;label=PRO[spec].n}
   else if(mode==='reverse'){pool=CH.slice();N=12;T=8;label='Mode inversé'}
   else{pool=CH.filter(c=>c.m===tmod);N=pool.length;T=0;label='Entraînement'}
   if(mode!=='pro')pool=shuffle(pool);while(mode==='career'&&pool.length<N)pool=pool.concat(shuffle(pool.slice(0,N-pool.length)));while(pool.length<N&&mode==='arcade')pool=pool.concat(shuffle(CH.slice()));
@@ -588,7 +588,7 @@ function start(){
 function next(){
   if(!G)return;G.i++;
   if(G.i>=G.q.length||((G.mode==='career'||G.mode==='reverse')&&G.lives<=0)||(G.mode==='arcade'&&G.clock<=0))return finish();
-  const ch=G.q[G.i];G.cur=ch;G.state='ask';G.hint=false;G.miss2=0;G.t0=performance.now();if(G.mode==='career'||G.mode==='reverse')G.clock=G.T;
+  const ch=G.q[G.i];G.cur=ch;G.state='ask';G.hint=false;G.miss2=0;G.t0=performance.now();if(G.mode==='career'||G.mode==='reverse'||G.mode==='pro')G.clock=G.T;
   $('pMod').textContent=ch.h||MODS[ch.m];$('pMod').style.setProperty('--mc',ch.hc||COL[ch.m]);G.si=0;
   $('pProg').textContent=G.mode==='arcade'?`Défi ${G.i+1}`:`Défi ${G.i+1} / ${G.q.length}`;
   $('prompt').textContent=ch.t;
@@ -629,7 +629,7 @@ function answer(p,force){
   document.querySelectorAll('.k.hint').forEach(k=>k.classList.remove('hint'));
   if(good){
     G.ok++;G.streak++;G.best=Math.max(G.best,G.streak);G.rts.push(rt);
-    const spd=G.mode==='career'||G.mode==='reverse'?G.clock/G.T:Math.max(0,1-rt/5);
+    const spd=G.mode==='career'||G.mode==='reverse'||G.mode==='pro'?G.clock/G.T:Math.max(0,1-rt/5);
     let pts=Math.round((100+100*spd)*mult(G.streak));if(G.hint){pts=Math.round(pts/3);G.hints=(G.hints||0)+1}if(G.mode==='train')pts=0;
     G.score+=pts;if(G.mode==='arcade')G.clock=Math.min(G.T,G.clock+1.5);
     sOk();const po=$('pop');po.textContent=pts?'+'+pts:'✓';po.classList.remove('go');void po.offsetWidth;po.classList.add('go');
