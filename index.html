@@ -164,7 +164,7 @@ h1.fun{font-weight:800;font-size:clamp(28px,3.6vw,38px);letter-spacing:-.02em}
     <div>
       <h1 class="fun">Prêt à jouer&nbsp;?</h1>
       <p class="lead">Un raccourci <span class="softName">Pro Tools</span> s'annonce : tape-le avant la fin du temps !</p>
-      <div class="softPick"><span class="f">Ton logiciel</span><div class="seg big" id="softSeg" role="group" aria-label="Logiciel"><button data-s="pt" aria-pressed="true">Pro Tools</button><button data-s="al" aria-pressed="false">Ableton Live</button></div></div>
+      <div class="softPick"><span class="f">Ton logiciel</span><div class="seg big" id="softSeg" role="group" aria-label="Logiciel"><button data-s="pt" aria-pressed="true"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 16h2l1.5-5 2 10 2-13 2 15 2-11 2 7 1.5-3H25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pro Tools</span></button><button data-s="al" aria-pressed="false"><svg class="sico" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><rect x="7" y="10" width="4" height="4" rx="1"/><rect x="14" y="10" width="4" height="4" rx="1" opacity=".4"/><rect x="21" y="10" width="4" height="4" rx="1"/><rect x="7" y="18" width="4" height="4" rx="1" opacity=".4"/><rect x="14" y="18" width="4" height="4" rx="1"/><rect x="21" y="18" width="4" height="4" rx="1" opacity=".4"/></g></svg><span>Ableton Live</span></button></div></div>
       <div class="row">
         <div><label class="f" for="pname">Ton nom de joueur</label><input id="pname" maxlength="18" autocomplete="off" placeholder="Ex. Léa"></div>
         <div><span class="f">Ton ordinateur</span><div class="seg" id="plat" role="group" aria-label="Plateforme"><button id="pMac" aria-pressed="true">Mac</button><button id="pWin" aria-pressed="false">PC</button></div></div>
@@ -222,6 +222,10 @@ h1.fun{font-weight:800;font-size:clamp(28px,3.6vw,38px);letter-spacing:-.02em}
     .kbchk{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--card2);font-weight:600;font-size:14px}
     .kbchk i{width:9px;height:9px;border-radius:50%;background:#ff9f0a;box-shadow:0 0 0 3px color-mix(in srgb,#ff9f0a 25%,transparent)}
     .softPick{margin:0 0 18px}.softPick .f{display:block}.seg.big button{min-height:44px;padding:0 22px;font-size:16px;font-weight:700}
+    #softSeg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:132px;padding:10px 20px 9px;line-height:1.1}
+    #softSeg .sico{width:30px;height:30px;display:block;opacity:.55;transition:opacity .15s,color .15s}
+    #softSeg button[aria-pressed=true] .sico{opacity:1;color:var(--rec)}
+    @media(max-width:420px){#softSeg button{min-width:0;padding:8px 14px}#softSeg .sico{width:26px;height:26px}}
     .lockopt input{width:22px;height:22px;flex:none;accent-color:var(--blue)}.lockopt{cursor:pointer}
     .kbchk.ok i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
     </style>
